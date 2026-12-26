@@ -6,26 +6,24 @@ I built a small office network at home to practise IT support, and I write up wh
 
 ## Short on time? Read these three
 
-| Example | Problem | Outcome |
-| --- | --- | --- |
-| [Websites won't load](write-ups.md#ticket-15-connected-but-websites-wont-load) | A PC was connected, but no websites opened | Used three network tests to find a DNS fault, and fixed it over a remote session |
-| [BitLocker won't turn on](write-ups.md#ticket-16-bitlocker-wont-turn-on) | Drive encryption failed with a TPM error | Turned on the virtual machine's TPM, encrypted the drive and backed up the recovery key |
-| [Noisy PC](real-fixes.md#fix-a-noisy-desktop-pc) | A constant hum from my own desktop | Tested one part at a time, found the fan and fixed it in the BIOS for $0 |
+1. **[Websites won't load](write-ups.md#ticket-15-connected-but-websites-wont-load).** A PC was connected, but nothing opened. I used three network tests to find a DNS fault, then fixed it over a remote session.
+2. **[BitLocker won't turn on](write-ups.md#ticket-16-bitlocker-wont-turn-on).** Encryption failed with a TPM error. I turned on the virtual machine's TPM, encrypted the drive and backed up the recovery key.
+3. **[A noisy PC, fixed for $0](real-fixes.md#fix-a-noisy-desktop-pc).** My own desktop had a constant hum. I tested one part at a time, found the fan and fixed it in the BIOS.
 
 ## Skills, and where to see them
 
-| Skill | What I did | Proof |
-| --- | --- | --- |
-| Active Directory | Built a domain, created users and groups, reset passwords, unlocked accounts | [Screenshots](write-ups.md#building-an-active-directory-network), [write-up](admin-projects.md#a1-unlock-a-locked-account) |
-| Windows 11 | Domain join, BitLocker, updates, printing, sound and slow PCs | [Screenshots](write-ups.md#ticket-16-bitlocker-wont-turn-on), [tickets](tickets.md#windows) |
-| Networking | Traced faults with `ipconfig`, `ping` and `nslookup`, and fixed DNS and gateway settings | [Screenshots](write-ups.md#ticket-15-connected-but-websites-wont-load), [tickets](tickets.md#network) |
-| Remote support | Diagnosed and fixed a PC over AnyDesk | [Screenshots](write-ups.md#ticket-15-connected-but-websites-wont-load) |
-| File access | Set up a shared folder, permissions and a mapped drive | [Screenshots](write-ups.md#building-an-active-directory-network), [write-up](admin-projects.md#a5-control-folder-access-with-groups) |
-| Microsoft 365 | Managed users and licences, and set up a shared mailbox | [Write-up](admin-projects.md#a7-manage-microsoft-365-users-and-mailboxes) |
-| Intune | Enrolled a Windows 11 device and checked it | [Write-up](admin-projects.md#a8-enrol-a-windows-device-in-intune) |
-| Group Policy | Created and linked a policy, and fixed error 1129 | [Write-up](admin-projects.md#a4-fix-group-policy-error-1129) |
-| PowerShell | Created accounts and checked them with commands | [Write-up](admin-projects.md#a2-create-users-with-powershell) |
-| Clear notes | Wrote step-by-step guides, including when to escalate | [Guides](guides.md) |
+| Skill | What I did, and the proof |
+| --- | --- |
+| **Active Directory** | Built a domain, created users and groups, reset passwords, unlocked accounts. [Screenshots](write-ups.md#building-an-active-directory-network) · [Write-up](admin-projects.md#a1-unlock-a-locked-account) |
+| **Windows 11** | Domain join, BitLocker, updates, printing, sound and slow PCs. [Screenshots](write-ups.md#ticket-16-bitlocker-wont-turn-on) · [Tickets](tickets.md#windows) |
+| **Networking** | Traced faults with `ipconfig`, `ping` and `nslookup`, and fixed DNS and gateway settings. [Screenshots](write-ups.md#ticket-15-connected-but-websites-wont-load) · [Tickets](tickets.md#network) |
+| **Remote support** | Diagnosed and fixed a PC over AnyDesk. [Screenshots](write-ups.md#ticket-15-connected-but-websites-wont-load) |
+| **File access** | Set up a shared folder, permissions and a mapped drive. [Screenshots](write-ups.md#building-an-active-directory-network) · [Write-up](admin-projects.md#a5-control-folder-access-with-groups) |
+| **Microsoft 365** | Managed users and licences, and set up a shared mailbox. [Write-up](admin-projects.md#a7-manage-microsoft-365-users-and-mailboxes) |
+| **Intune** | Enrolled a Windows 11 device and checked it. [Write-up](admin-projects.md#a8-enrol-a-windows-device-in-intune) |
+| **Group Policy** | Created and linked a policy, and fixed error 1129. [Write-up](admin-projects.md#a4-fix-group-policy-error-1129) |
+| **PowerShell** | Created accounts and checked them with commands. [Write-up](admin-projects.md#a2-create-users-with-powershell) |
+| **Clear notes** | Wrote step-by-step guides, including when to escalate. [Guides](guides.md) |
 
 ## The lab
 
