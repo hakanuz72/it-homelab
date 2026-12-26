@@ -1,0 +1,5 @@
+# Real names, devices and groups never belong in a public repository.
+/scripts/*.csv
+!/scripts/users-example.csv
+/scripts/*-groups-*.txt
+__pycache__/

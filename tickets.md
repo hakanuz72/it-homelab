@@ -20,8 +20,8 @@ These are practice tickets from my home lab and my own PC. An **incident** is so
 | [12](#ticket-12-user-needs-a-shared-folder) | User needs a shared folder | Active Directory | Request |
 | [13](#ticket-13-new-computer-needs-to-join-the-domain) | New computer needs to join the domain | Active Directory | Request |
 | [14](#ticket-14-shared-folder-as-a-network-drive) | Shared folder as a network drive | Active Directory | Request |
-| [15](README.md#ticket-15-connected-but-websites-wont-load) | ⭐ Connected, but websites won't load | Remote support | Incident |
-| [16](README.md#ticket-16-bitlocker-wont-turn-on) | ⭐ BitLocker won't turn on | Encryption | Incident |
+| [15](write-ups.md#ticket-15-connected-but-websites-wont-load) | ⭐ Connected, but websites won't load | Remote support | Incident |
+| [16](write-ups.md#ticket-16-bitlocker-wont-turn-on) | ⭐ BitLocker won't turn on | Encryption | Incident |
 | [17](#ticket-17-restore-a-deleted-file) | Restore a deleted file | Backup | Request |
 | [18](#ticket-18-collect-system-details-with-powershell) | Collect system details with PowerShell | PowerShell | Request |
 | [19](#ticket-19-group-policy-error-1129) | Group Policy error 1129 | Event Viewer | Incident |

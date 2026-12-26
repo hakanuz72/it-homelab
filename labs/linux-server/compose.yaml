@@ -16,6 +16,8 @@ services:
     image: louislam/uptime-kuma:2
     container_name: uptime-kuma
     restart: unless-stopped
+    # Docker opens this port past ufw. The network firewall is what keeps staff
+    # and guests away from it.
     ports:
       - "3001:3001"
     volumes:

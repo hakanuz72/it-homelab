@@ -31,7 +31,10 @@ $faults = @{
     WrongDns  = @{
         Text  = 'The network card uses 8.8.8.8 for DNS, so it cannot find the domain.'
         Break = { Set-DnsClientServerAddress -InterfaceIndex $nic -ServerAddresses '8.8.8.8' }
-        Undo  = { Set-DnsClientServerAddress -InterfaceIndex $nic -ResetServerAddresses }
+        Undo  = {
+            if ($state.OldDns) { Set-DnsClientServerAddress -InterfaceIndex $nic -ServerAddresses @($state.OldDns) }
+            else { Set-DnsClientServerAddress -InterfaceIndex $nic -ResetServerAddresses }
+        }
     }
     Spooler   = @{
         Text  = 'The Print Spooler service is stopped and disabled.'
@@ -46,7 +49,11 @@ $faults = @{
     Proxy     = @{
         Text  = 'A proxy server that does not exist (192.168.56.99) is turned on for this user.'
         Break = { Set-ItemProperty $proxyKey -Name ProxyServer -Value '192.168.56.99:8080'; Set-ItemProperty $proxyKey -Name ProxyEnable -Value 1 }
-        Undo  = { Set-ItemProperty $proxyKey -Name ProxyEnable -Value 0; Remove-ItemProperty $proxyKey -Name ProxyServer -ErrorAction SilentlyContinue }
+        Undo  = {
+            Set-ItemProperty $proxyKey -Name ProxyEnable -Value ([int]$state.OldProxyOn)
+            if ($state.OldProxy) { Set-ItemProperty $proxyKey -Name ProxyServer -Value $state.OldProxy }
+            else { Remove-ItemProperty $proxyKey -Name ProxyServer -ErrorAction SilentlyContinue }
+        }
     }
     Clock     = @{
         Text  = 'The clock is 20 minutes fast and time sync is off, so Kerberos sign-in fails.'
@@ -71,8 +78,22 @@ if ($Reveal -or $Undo) {
 }
 
 if ($state) { throw 'One is already running. Use -Reveal or -Undo first.' }
-$nic = (Get-NetAdapter -Physical | Where-Object Status -eq 'Up' | Select-Object -First 1).ifIndex
+$card = Get-NetAdapter -Physical | Where-Object Status -eq 'Up' | Select-Object -First 1
+if (-not $card) { throw 'No network card is connected, so nothing was changed.' }
+$nic = $card.ifIndex
 $pick = $faults.Keys | Get-Random
-@{ Fault = $pick; Nic = $nic; Started = (Get-Date -Format 's') } | ConvertTo-Json | Set-Content $stateFile
+
+# Remember the settings from before, so -Undo puts back what was there. A domain
+# computer often has its DNS server typed in by hand. NameServer holds only that.
+$dnsKey = "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces\$($card.InterfaceGuid)"
+$proxy = Get-ItemProperty $proxyKey
+@{
+    Fault      = $pick
+    Nic        = $nic
+    Started    = Get-Date -Format 's'
+    OldDns     = @("$((Get-ItemProperty $dnsKey).NameServer)" -split '[, ]+' | Where-Object { $_ })
+    OldProxy   = $proxy.ProxyServer
+    OldProxyOn = [int]$proxy.ProxyEnable
+} | ConvertTo-Json | Set-Content $stateFile
 & $faults[$pick].Break
 'Something is now broken. Start your clock and open a ticket.'

@@ -28,10 +28,15 @@ if ($missing) { throw "The spreadsheet is missing these columns: $($missing -joi
 $password = if (-not $WhatIfPreference) { Read-Host 'First password for new users' -AsSecureString }
 
 $results = foreach ($person in $people) {
-    $username = $person.Username.Trim()
+    $username = "$($person.Username)".Trim()
     $status = 'Not created'
+    $created = $false
 
-    if (Get-ADUser -Filter "SamAccountName -eq '$username'") {
+    if (-not $username) {
+        $status = 'Rejected: no username'
+    }
+    # An apostrophe, as in o'brien, must be doubled or it ends the filter early.
+    elseif (Get-ADUser -Filter "SamAccountName -eq '$($username -replace "'", "''")'") {
         $status = 'Skipped: already exists'
     }
     elseif ($PSCmdlet.ShouldProcess($username, 'Create user')) {
@@ -48,11 +53,14 @@ $results = foreach ($person in $people) {
                 Enabled               = $true
             }
             New-ADUser @newUser
+            $created = $true
             Add-ADGroupMember -Identity $GroupName -Members $username
             $status = 'Created'
         }
         catch {
             $status = "Failed: $($_.Exception.Message)"
+            # The account exists by now, so a second run would skip this person.
+            if ($created) { $status = "Created, but not added to $GroupName. Add it by hand: $($_.Exception.Message)" }
         }
     }
 

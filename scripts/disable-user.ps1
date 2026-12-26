@@ -2,7 +2,8 @@
 .SYNOPSIS
     Turns off the account of someone who has left.
 .DESCRIPTION
-    Disables the account, saves a list of its groups, then removes it from them.
+    Saves a list of the account's groups, disables it, then removes it from them.
+    Each run saves a new file, so an earlier list is never overwritten.
     The account is not deleted, so it can be turned back on.
 .EXAMPLE
     .\disable-user.ps1 -Username mia.test -WhatIf
@@ -21,10 +22,10 @@ $user = Get-ADUser -Identity $Username -Properties MemberOf
 $groups = @($user.MemberOf)
 
 if ($PSCmdlet.ShouldProcess($Username, "Disable account and remove from $($groups.Count) group(s)")) {
-    Disable-ADAccount -Identity $Username
+    $backup = Join-Path $BackupFolder "$Username-groups-$(Get-Date -Format 'yyyyMMdd-HHmmss-fff').txt"
+    Set-Content -Path $backup -Value $groups
 
-    $backup = Join-Path $BackupFolder "$Username-groups.txt"
-    $groups | Set-Content -Path $backup
+    Disable-ADAccount -Identity $Username
 
     foreach ($group in $groups) {
         Remove-ADGroupMember -Identity $group -Members $Username -Confirm:$false

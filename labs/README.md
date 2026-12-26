@@ -25,16 +25,18 @@ All seven are marked **previously completed (self-reported)**. That refers to ea
 
 - Diagrams show how the design fits together.
 - Pictures with a yellow bar are illustrations. They are redrawn to explain a screen and are not screenshots.
-- Real screenshots are on the [main page](../README.md) and the [practice tickets](../tickets.md).
+- Real screenshots are on the [write-ups page](../write-ups.md) and the [practice tickets](../tickets.md).
 
 ## How far the scripts have been tested
 
-None of the scripts has been run on a live network yet. Take a snapshot first.
+None of the scripts has been run on a live network yet. Take a snapshot first. The [tests](../tests/README.md) run on GitHub with every change.
 
 | Script | Tested how |
 | --- | --- |
-| Starter, leaver, restore and directory setup | Run against a stand-in for Active Directory |
-| Disk check, backup and restore | Run against a stand-in for Docker and the monitoring server |
-| Ticket sorter | Run against stand-ins for Jira and the AI model |
-| Linux practice faults | Four of six run on a stand-in |
+| Starter, leaver and restore | Automatic tests against a stand-in for Active Directory |
+| Backup and restore | Automatic tests against stand-ins, and with the real containers on GitHub |
+| Disk check | Automatic tests against a stand-in for the monitoring server |
+| Ticket sorter | Automatic tests against stand-ins for Jira and the AI model |
+| Directory setup | Run by hand against a stand-in for Active Directory |
+| Linux practice faults | Four of six run by hand on a stand-in |
 | Linux setup, firewall test, Windows practice faults | Checked for errors only |

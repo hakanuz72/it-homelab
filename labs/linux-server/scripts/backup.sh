@@ -8,15 +8,22 @@ source "$(dirname "$(readlink -f "$0")")/common.sh"
 
 dest="${BACKUP_DIR:-/var/backups/lab}"
 keep="${BACKUP_KEEP:-7}"
+if ! [[ "$keep" =~ ^[1-9][0-9]*$ ]]; then
+  echo "BACKUP_KEEP must be a whole number, 1 or more. It is '$keep'." >&2
+  exit 1
+fi
 file="$dest/lab-$(date +%Y%m%d-%H%M%S).tar.gz"
 
 cd "$LAB_DIR"
 mkdir -p "$dest"
 
 # The database must not change while it is copied, so stop monitoring for a few
-# seconds. The trap starts it again even if the backup fails half way.
+# seconds. If the backup fails half way, the trap starts it again and removes the
+# half-written file, so failed backups can't slowly fill the disk.
 start_kuma() { docker compose start uptime-kuma >/dev/null; }
-trap start_kuma EXIT
+# shellcheck disable=SC2317,SC2329  # the trap below calls it
+clean_up() { rm -f -- "$file.part"; start_kuma; }
+trap clean_up EXIT
 docker compose stop uptime-kuma >/dev/null
 
 tar -czf "$file.part" data/kuma lab.env

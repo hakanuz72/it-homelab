@@ -35,7 +35,12 @@ $user = Get-ADUser -Identity $Username -Properties MemberOf, Description
 if ($user.DistinguishedName -like "*$LeaversPath") { throw "$Username is already in the Leavers folder." }
 
 # Stops a tired admin from locking out an administrator with a typing mistake.
-if ($user.MemberOf -match '^CN=(Domain|Enterprise|Schema) Admins,') {
+# tokenGroups lists every group, including groups inside groups. The numbers are
+# Domain, Schema and Enterprise Admins, and the built-in Administrators group.
+$token = Get-ADUser -LDAPFilter '(objectClass=user)' -SearchBase $user.DistinguishedName -SearchScope Base -Properties tokenGroups
+$allGroups = @($token.tokenGroups | ForEach-Object { "$_" })
+if (-not $allGroups) { throw "Could not check whether $Username is an administrator, so nothing was changed." }
+if ($allGroups -match '^S-1-5-21-.+-(512|518|519)$|^S-1-5-32-544$') {
     throw "$Username is an administrator. Do this one by hand, with a second person."
 }
 

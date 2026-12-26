@@ -1,0 +1,74 @@
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux, Python and links
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the shell scripts for mistakes
+        run: shellcheck -x -P labs/linux-server labs/linux-server/setup.sh labs/linux-server/scripts/*.sh tests/*.sh
+      - name: Test backup, restore and disk check
+        run: ./tests/test-linux.sh
+      - name: Test the ticket sorter
+        run: python3 -m unittest discover tests
+      - name: Check links between pages
+        run: python3 tests/check_links.py
+
+  containers:
+    name: Start, back up and restore the real containers
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run it
+        run: |
+          set -euo pipefail
+          export LAB_DIR="$RUNNER_TEMP/lab" BACKUP_DIR="$RUNNER_TEMP/backups"
+          cp -R labs/linux-server "$LAB_DIR"
+          mkdir -p "$LAB_DIR/data/kuma"
+          printf 'BACKUP_DIR=%s\n' "$BACKUP_DIR" > "$LAB_DIR/lab.env"
+          cd "$LAB_DIR"
+          docker compose up -d
+          curl --fail --silent --show-error --retry 20 --retry-delay 2 --retry-all-errors http://127.0.0.1/health
+          curl --fail --silent http://127.0.0.1/ | grep -q 'Hakan Lab intranet'
+          curl --fail --silent --show-error --output /dev/null --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:3001
+          echo "before backup" | sudo tee data/kuma/marker.txt
+          sudo env LAB_DIR="$LAB_DIR" BACKUP_DIR="$BACKUP_DIR" ./scripts/backup.sh
+          echo "after backup" | sudo tee data/kuma/marker.txt
+          sudo env LAB_DIR="$LAB_DIR" BACKUP_DIR="$BACKUP_DIR" ./scripts/restore.sh "$(sudo find "$BACKUP_DIR" -name 'lab-*.tar.gz')"
+          sudo grep -x "before backup" data/kuma/marker.txt
+          curl --fail --silent --show-error --output /dev/null --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:3001
+          echo "Restored, and monitoring answers again."
+
+  windows:
+    name: PowerShell
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test with Windows PowerShell 5.1
+        shell: powershell
+        run: .\tests\test-powershell.ps1
+      - name: Test with PowerShell 7
+        shell: pwsh
+        run: ./tests/test-powershell.ps1
+      - name: Check the scripts for mistakes
+        shell: pwsh
+        run: |
+          # The one rule left out is about passwords in plain text. The starter script
+          # has to make a password and show it once, so that is on purpose.
+          $found = 'scripts', 'labs' | ForEach-Object {
+            Invoke-ScriptAnalyzer -Path $_ -Recurse -Severity Error -ExcludeRule PSAvoidUsingConvertToSecureStringWithPlainText
+          }
+          $found | Format-Table -AutoSize
+          if ($found) { exit 1 }

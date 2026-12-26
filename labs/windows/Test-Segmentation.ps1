@@ -4,6 +4,8 @@
 .DESCRIPTION
     Run it on the Windows 11 client: once on the staff network, once on the guest
     network. It only tries to open connections. It changes nothing.
+    "Blocked" means nothing answered. A service that is switched off looks the same
+    as one the firewall blocks, so check from the server network that it is running.
 .EXAMPLE
     .\Test-Segmentation.ps1 -Network Staff
 .EXAMPLE

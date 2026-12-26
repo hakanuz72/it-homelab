@@ -8,7 +8,7 @@ An AI model on a home PC suggests how to sort help desk tickets. A person approv
 | --- | --- |
 | Practical completion | Previously completed (self-reported) |
 | Original evidence | Unavailable |
-| Scripts on this page | Run against stand-ins for Jira and the AI model. No accuracy score exists yet for a real model |
+| Scripts on this page | [Automatic tests](../tests/README.md) against stand-ins for Jira and the AI model. No accuracy score exists yet for a real model |
 
 ## Documented experience
 
