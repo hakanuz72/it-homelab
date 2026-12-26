@@ -12,7 +12,7 @@ A firewall that keeps staff, servers and guests apart, with a test to prove it.
 
 ## Documented experience
 
-- [Ticket 15](../README.md#ticket-15-connected-but-websites-wont-load): found and fixed a DNS fault remotely, with screenshots.
+- [Ticket 15](../write-ups.md#ticket-15-connected-but-websites-wont-load): found and fixed a DNS fault remotely, with screenshots.
 - [Group Policy error 1129](../admin-projects.md#a4-fix-group-policy-error-1129): traced a domain fault to the client's DNS setting.
 - [Internet slower than expected](../real-fixes.md#fix-b-internet-slower-than-expected): a real fault on my home network.
 

@@ -25,7 +25,7 @@ All seven are marked **previously completed (self-reported)**. That refers to ea
 
 - Diagrams show how the design fits together.
 - Pictures with a yellow bar are illustrations. They are redrawn to explain a screen and are not screenshots.
-- Real screenshots are on the [main page](../README.md) and the [practice tickets](../tickets.md).
+- Real screenshots are on the [write-ups page](../write-ups.md) and the [practice tickets](../tickets.md).
 
 ## How far the scripts have been tested
 
