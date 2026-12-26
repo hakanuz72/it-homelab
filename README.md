@@ -13,7 +13,7 @@ I built a small office network at home to practise IT support. This site has **1
 | [Ticket 15: connected, but websites won't load](#ticket-15-connected-but-websites-wont-load) | Remote support, network tests, finding the cause |
 | [Ticket 16: BitLocker won't turn on](#ticket-16-bitlocker-wont-turn-on) | Reading an error, fixing the cause, protecting the recovery key |
 
-**More:** [all 4 real fixes](real-fixes.md) · [all 19 practice tickets](tickets.md) · [troubleshooting guides](guides.md)
+**More:** [all 4 real fixes](real-fixes.md) · [all 19 practice tickets](tickets.md) · [troubleshooting guides](guides.md) · [admin guides and PowerShell scripts](admin-guides.md)
 
 ## The lab
 
