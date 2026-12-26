@@ -2,17 +2,18 @@
 
 **Hakan Uzel** · Entry-level IT support, Melbourne · Microsoft Azure Fundamentals (AZ-900) · [LinkedIn](https://www.linkedin.com/in/hakan-uzel-a68a19376/)
 
-I built a small office network at home to practise IT support. I then worked through 19 practice tickets on the lab and my own PC, and wrote up each one. This is self-directed practice, not a paid IT job.
+I built a small office network at home to practise IT support. This site has **19 practice tickets** and **4 real fixes** from my own computers and home network. It is self-directed work, not a paid IT job.
 
-## Start with these three
+## Start with these four
 
 | Example | What it shows |
 | --- | --- |
+| [Real fix: a noisy PC, fixed for $0](real-fixes.md#fix-a-noisy-desktop-pc) | Testing one thing at a time, BIOS settings, avoiding an unneeded purchase |
 | [Building an Active Directory network](#building-an-active-directory-network) | Users, groups, password resets, domain join, shared drives |
 | [Ticket 15: connected, but websites won't load](#ticket-15-connected-but-websites-wont-load) | Remote support, network tests, finding the cause |
 | [Ticket 16: BitLocker won't turn on](#ticket-16-bitlocker-wont-turn-on) | Reading an error, fixing the cause, protecting the recovery key |
 
-**More:** [all 19 tickets](tickets.md) · [troubleshooting guides](guides.md)
+**More:** [all 4 real fixes](real-fixes.md) · [all 19 practice tickets](tickets.md) · [troubleshooting guides](guides.md)
 
 ## The lab
 
