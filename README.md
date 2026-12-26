@@ -2,7 +2,7 @@
 
 **Hakan Uzel** · Entry-level IT support, Melbourne · Microsoft Azure Fundamentals (AZ-900) · [LinkedIn](https://www.linkedin.com/in/hakan-uzel-a68a19376/)
 
-I built a small office network at home to practise IT support. This site has **19 practice tickets** and **4 real fixes** from my own computers and home network. It is self-directed work, not a paid IT job.
+I built a small office network at home to practise IT support. This site has **19 practice tickets**, **8 admin projects** and **4 real fixes** from my own computers and home network. It is self-directed work, not a paid IT job.
 
 ## Start with these four
 
@@ -13,7 +13,7 @@ I built a small office network at home to practise IT support. This site has **1
 | [Ticket 15: connected, but websites won't load](#ticket-15-connected-but-websites-wont-load) | Remote support, network tests, finding the cause |
 | [Ticket 16: BitLocker won't turn on](#ticket-16-bitlocker-wont-turn-on) | Reading an error, fixing the cause, protecting the recovery key |
 
-**More:** [all 4 real fixes](real-fixes.md) · [all 19 practice tickets](tickets.md) · [troubleshooting guides](guides.md) · [admin guides and PowerShell scripts](admin-guides.md)
+**More:** [8 admin projects: Active Directory, PowerShell, Microsoft 365 and Intune](admin-projects.md) · [all 4 real fixes](real-fixes.md) · [all 19 practice tickets](tickets.md) · [troubleshooting guides](guides.md) · [admin guides and PowerShell scripts](admin-guides.md)
 
 ## The lab
 

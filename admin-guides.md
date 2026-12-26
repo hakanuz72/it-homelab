@@ -2,7 +2,7 @@
 
 [Back to the main page](README.md)
 
-Step-by-step guides for common support jobs. These are procedures, not completed tickets. My tickets are [here](tickets.md).
+Step-by-step guides for common support jobs. These are procedures. For work I have completed, see my [admin projects](admin-projects.md) and [tickets](tickets.md).
 
 | Guide | Tools |
 | --- | --- |

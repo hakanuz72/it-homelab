@@ -138,3 +138,4 @@ These are practice tickets from my home lab and my own PC. An **incident** is so
 - **Checked:** the System log in Event Viewer, filtered to warnings and errors.
 - **Found:** Event ID 1129. Group Policy failed because the computer could not contact a domain controller.
 - **Result:** found the likely cause, a connection problem between the computer and the domain. I did not make a repair in this ticket.
+- **Update:** later fixed. See [project A4](admin-projects.md#a4-fix-group-policy-error-1129).
