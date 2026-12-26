@@ -6,7 +6,8 @@ ENV_FILE="${ENV_FILE:-$LAB_DIR/lab.env}"
 # Read the settings as plain text, not as commands. A push address contains "&",
 # which would break this file if the shell tried to run it.
 if [[ -r "$ENV_FILE" ]]; then
-  while IFS='=' read -r key value; do
+  # The "|| [[ -n" part keeps the last line even if the file has no final newline.
+  while IFS='=' read -r key value || [[ -n "$key" ]]; do
     case "$key" in
       KUMA_PUSH_DISK | KUMA_PUSH_BACKUP | DISK_LIMIT_PERCENT | BACKUP_DIR | BACKUP_KEEP)
         value="${value%$'\r'}"

@@ -33,7 +33,7 @@ Step-by-step guides for common support jobs. These are procedures. For work I ha
 1. Fill in a copy of [users-example.csv](scripts/users-example.csv).
 2. Do a practice run that changes nothing: `.\add-users.ps1 -CsvPath .\users.csv -WhatIf`
 3. Run it for real: `.\add-users.ps1 -CsvPath .\users.csv`
-4. Read the results. Anyone who already has an account is skipped.
+4. Read the results. Anyone who already has an account is skipped, and any row that didn't work says why.
 
 **Check it worked:** the new users are in the right folder and group, and are asked for a new password at first sign-in.
 
@@ -43,7 +43,7 @@ Step-by-step guides for common support jobs. These are procedures. For work I ha
 
 1. Confirm the request and the leaving date with the manager or HR.
 2. Do a practice run: `.\disable-user.ps1 -Username username -WhatIf`
-3. Run it for real. It disables the account, saves a list of its groups, then removes it from them.
+3. Run it for real. It saves a list of the account's groups, disables it, then removes it from them.
 
 The account is disabled, not deleted, so its files and mail are not lost.
 
@@ -86,8 +86,8 @@ This error means the PC could not reach a domain controller.
 ## Keep an equipment list
 
 1. Run `.\equipment-list.ps1 -CsvPath .\equipment.csv -Location "Office"` on each Windows computer.
-2. Add who uses it and its condition.
-3. Update the list whenever a device is moved, repaired or retired.
+2. Add who uses it with `-AssignedTo`, and its status with `-Status`: In use, Spare, In repair or Retired.
+3. Run it again whenever a device is moved, repaired or retired. It updates that computer's row instead of adding another.
 
 **Script:** [equipment-list.ps1](scripts/equipment-list.ps1)
 

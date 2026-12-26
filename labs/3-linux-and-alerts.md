@@ -8,7 +8,7 @@ A Linux server that runs a small website, watches the network and can be rebuilt
 | --- | --- |
 | Practical completion | Previously completed (self-reported) |
 | Original evidence | Unavailable |
-| Scripts on this page | Disk check, backup, restore and part of the practice-fault script were run against stand-in services. The setup script was only checked for errors |
+| Scripts on this page | Disk check, backup and restore have [automatic tests](../tests/README.md). Part of the practice-fault script was run on a stand-in. The setup script was only checked for errors |
 
 ## Documented experience
 
@@ -35,7 +35,7 @@ There is no documented Linux work in this repository yet. The original evidence 
 | [nginx/default.conf](linux-server/nginx/default.conf) | Web server settings, with a `/health` page |
 | [check-disk.sh](linux-server/scripts/check-disk.sh) | Reports disk use, and warns at 85% |
 | [backup.sh](linux-server/scripts/backup.sh) | Backs up, checks the file opens, keeps the newest seven |
-| [restore.sh](linux-server/scripts/restore.sh) | Puts a backup back |
+| [restore.sh](linux-server/scripts/restore.sh) | Checks a backup, keeps a copy of what is there now, then puts the backup back |
 | [mystery.sh](linux-server/scripts/mystery.sh) | Breaks one thing at random on a practice virtual machine |
 | [systemd/](linux-server/systemd) | Runs the disk check every five minutes and the backup nightly |
 
@@ -51,6 +51,7 @@ sudo bash setup.sh
 
 - **Stops at the first error.** `set -euo pipefail` prevents a half-finished setup from looking complete.
 - **Safe to run twice.** It creates the settings file only if there isn't one.
+- **A failed backup cleans up.** It removes the half-written file, restarts monitoring and stays silent, so the missing message raises the alarm.
 - **Tests itself.** It finishes by asking for the `/health` page.
 - **No secrets in Git.** The real settings file is ignored. Only [an example](linux-server/lab.env.example) is stored.
 

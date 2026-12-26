@@ -81,6 +81,8 @@ A guest trying to open a shared folder on port 445 skips rule 1, matches rule 2 
 | Firewall admin page | Blocked | Blocked |
 | Internet | Open | Open |
 
+**"Blocked" only means nothing answered.** A service that is switched off looks the same as one the firewall stops. Check from the server network first that Remote Desktop, SSH and monitoring are running.
+
 ## Troubleshooting examples
 
 ### No network at all

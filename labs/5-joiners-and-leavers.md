@@ -8,7 +8,7 @@ PowerShell that creates accounts for new starters and safely closes them for lea
 | --- | --- |
 | Practical completion | Previously completed (self-reported) |
 | Original evidence | Partial. One write-up, no screenshots or saved output |
-| Scripts on this page | Run against a stand-in for Active Directory. Not run on a live domain |
+| Scripts on this page | [Automatic tests](../tests/README.md) against a stand-in for Active Directory. Not run on a live domain |
 
 ## Documented experience
 
@@ -53,7 +53,8 @@ while ($name -in $Taken -or (Get-ADUser -Filter "SamAccountName -eq '$name'")) {
 
 - One bad row is rejected with a reason, and the rest carry on.
 - Passwords are random, shown once and never logged.
-- The leaver script refuses to touch a domain administrator.
+- The leaver script refuses to touch a domain administrator, even one who gets the rights through a group inside a group.
+- Accents are handled, so José Muñoz becomes `jose.munoz`. A name it can't turn into a username is rejected.
 - If the mailbox step fails, it stops before removing the licence.
 
 ## Output from a test

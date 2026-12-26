@@ -17,7 +17,11 @@ if (-not $PSCmdlet.ShouldProcess($record.Username, "Restore to $(@($record.Group
 
 $password = Read-Host 'New first password' -AsSecureString
 Set-ADAccountPassword -Identity $record.Username -Reset -NewPassword $password
-foreach ($group in $record.Groups) { Add-ADGroupMember -Identity $group -Members $record.Username }
+foreach ($group in $record.Groups) {
+    # A group may have been deleted since. Say so, and carry on with the rest.
+    try { Add-ADGroupMember -Identity $group -Members $record.Username }
+    catch { Write-Warning "Not added to ${group}: $($_.Exception.Message)" }
+}
 
 if ($record.OldDescription) { Set-ADUser -Identity $record.Username -Description $record.OldDescription }
 else { Set-ADUser -Identity $record.Username -Clear Description }

@@ -42,9 +42,17 @@ function New-RandomPassword {
     -join ($list | Sort-Object { & $pick '0123456789abcdefghijklmnopqrstuvwxyz' })
 }
 
+function ConvertTo-PlainName {
+    # "Jose" with an accent becomes "jose". Uses the same rules on every computer,
+    # because Turkish Windows would otherwise turn I into a letter with no dot.
+    param([string]$Name)
+    $text = $Name.Replace([string][char]0x131, 'i').Normalize([Text.NormalizationForm]::FormD)
+    $text.ToLowerInvariant() -creplace '[^a-z\-]', ''
+}
+
 function Get-FreeUsername {
     param([string]$FirstName, [string]$LastName, [string[]]$Taken)
-    $base = "$FirstName.$LastName".ToLower() -replace '[^a-z.\-]', ''
+    $base = "$(ConvertTo-PlainName $FirstName).$(ConvertTo-PlainName $LastName)"
     # Windows sign-in names can be 20 characters at most. Leave room for a number.
     if ($base.Length -gt 18) { $base = $base.Substring(0, 18).TrimEnd('.', '-') }
     $name = $base
@@ -75,6 +83,9 @@ $results = foreach ($row in $rows) {
 
     if (-not $first -or -not $last) {
         $status = 'Rejected: first or last name is empty'
+    }
+    elseif ((ConvertTo-PlainName $first) -notmatch '[a-z]' -or (ConvertTo-PlainName $last) -notmatch '[a-z]') {
+        $status = 'Rejected: cannot make a username from this name. Create it by hand'
     }
     elseif (-not $map.Department.ContainsKey($department)) {
         $status = "Rejected: unknown department '$department'"

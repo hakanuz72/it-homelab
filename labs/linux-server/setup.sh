@@ -63,6 +63,9 @@ cd "$LAB_DIR"
 docker compose config --quiet
 docker compose pull
 docker compose up -d
+# nginx only reads its settings when it starts, so a second run needs this to
+# pick up a changed default.conf.
+docker compose restart intranet
 
 step "6/6 Timers"
 install -m 0644 "$SRC"/systemd/lab-*.service "$SRC"/systemd/lab-*.timer /etc/systemd/system/

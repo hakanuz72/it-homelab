@@ -1,5 +1,7 @@
 # IT home lab
 
+[![Checks](https://github.com/hakanuz72/it-homelab/actions/workflows/checks.yml/badge.svg)](https://github.com/hakanuz72/it-homelab/actions/workflows/checks.yml)
+
 **Hakan Uzel** · Entry-level IT support, Melbourne · Microsoft Azure Fundamentals (AZ-900) · [LinkedIn](https://www.linkedin.com/in/hakan-uzel-a68a19376/)
 
 I built a small office network at home to practise IT support, and I write up what I fix. This is self-directed work, not a paid IT job.
@@ -23,22 +25,7 @@ I built a small office network at home to practise IT support, and I write up wh
 | [How I'd handle it](support-scenarios.md) | My approach to seven support scenarios |
 | [Troubleshooting guides](guides.md) and [admin guides](admin-guides.md) | Short steps for common jobs, with scripts |
 | [7 lab modules](labs/README.md) | Reference designs, diagrams and scripts by topic |
-
-## Lab modules
-
-Each module page keeps my documented experience apart from a reference design that explains the topic.
-
-| No. | Module | Tools in the reference design |
-| --- | --- | --- |
-| 1 | [Service desk](labs/1-service-desk.md) | Jira Service Management |
-| 2 | [Firewall and networks](labs/2-firewall-and-networks.md) | OPNsense, DHCP, DNS, PowerShell |
-| 3 | [Linux and alerts](labs/3-linux-and-alerts.md) | Ubuntu, Docker, nginx, Uptime Kuma, Bash |
-| 4 | [Microsoft 365 and Intune](labs/4-microsoft-365-and-intune.md) | Entra ID, Intune, Conditional Access, Exchange Online |
-| 5 | [Joiners and leavers](labs/5-joiners-and-leavers.md) | PowerShell, Active Directory, Microsoft Graph |
-| 6 | [AI ticket sorter](labs/6-ai-ticket-sorter.md) | Python, Jira API, a local AI model |
-| 7 | [Multi-incident day](labs/7-multi-incident-day.md) | Priorities, security response, practice faults |
-
-All seven are marked previously completed (self-reported). Some original evidence is unavailable, and [the module index](labs/README.md) shows what is documented for each one.
+| [Script tests](tests/README.md) | Checks that run by themselves on every change |
 
 ## The lab
 
@@ -96,6 +83,8 @@ All seven are marked previously completed (self-reported). Some original evidenc
 
 **Result:** websites loaded again.
 
+**Worth knowing:** automatic DNS brings the internet back, but a computer on a domain also needs a DNS server that knows the domain. [Project A4](admin-projects.md#a4-fix-group-policy-error-1129) covers that fault.
+
 ![Google loading in the browser through the remote session](images/websites-loading.png)
 
 ## Ticket 16: BitLocker won't turn on
@@ -118,3 +107,19 @@ All seven are marked previously completed (self-reported). Some original evidenc
 **Result:** BitLocker showed as on for the C: drive, and the recovery key was backed up.
 
 ![BitLocker Drive Encryption showing C: BitLocker on](images/bitlocker-on.png)
+
+## Lab modules
+
+Each module page keeps my documented experience apart from a reference design that explains the topic.
+
+| No. | Module | Tools in the reference design |
+| --- | --- | --- |
+| 1 | [Service desk](labs/1-service-desk.md) | Jira Service Management |
+| 2 | [Firewall and networks](labs/2-firewall-and-networks.md) | OPNsense, DHCP, DNS, PowerShell |
+| 3 | [Linux and alerts](labs/3-linux-and-alerts.md) | Ubuntu, Docker, nginx, Uptime Kuma, Bash |
+| 4 | [Microsoft 365 and Intune](labs/4-microsoft-365-and-intune.md) | Entra ID, Intune, Conditional Access, Exchange Online |
+| 5 | [Joiners and leavers](labs/5-joiners-and-leavers.md) | PowerShell, Active Directory, Microsoft Graph |
+| 6 | [AI ticket sorter](labs/6-ai-ticket-sorter.md) | Python, Jira API, a local AI model |
+| 7 | [Multi-incident day](labs/7-multi-incident-day.md) | Priorities, security response, practice faults |
+
+All seven are marked previously completed (self-reported). Some original evidence is unavailable, and [the module index](labs/README.md) shows what is documented for each one.

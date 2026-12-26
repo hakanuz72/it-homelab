@@ -1,3 +1,4 @@
 data/
 lab.env
+lab.env.before-restore-*
 *.tar.gz
