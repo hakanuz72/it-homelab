@@ -1,0 +1,7 @@
+[Unit]
+Description=Report disk use to Uptime Kuma
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/lab/scripts/check-disk.sh

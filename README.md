@@ -2,9 +2,9 @@
 
 **Hakan Uzel** · Entry-level IT support, Melbourne · Microsoft Azure Fundamentals (AZ-900) · [LinkedIn](https://www.linkedin.com/in/hakan-uzel-a68a19376/)
 
-I built a small office network at home to practise IT support. This site has **19 practice tickets**, **8 admin projects** and **4 real fixes** from my own computers and home network. It is self-directed work, not a paid IT job.
+I built a small office network at home to practise IT support, and I write up what I fix. This is self-directed work, not a paid IT job.
 
-## Start with these four
+## Start here
 
 | Example | What it shows |
 | --- | --- |
@@ -13,7 +13,32 @@ I built a small office network at home to practise IT support. This site has **1
 | [Ticket 15: connected, but websites won't load](#ticket-15-connected-but-websites-wont-load) | Remote support, network tests, finding the cause |
 | [Ticket 16: BitLocker won't turn on](#ticket-16-bitlocker-wont-turn-on) | Reading an error, fixing the cause, protecting the recovery key |
 
-**More:** [8 admin projects: Active Directory, PowerShell, Microsoft 365 and Intune](admin-projects.md) · [all 4 real fixes](real-fixes.md) · [all 19 practice tickets](tickets.md) · [troubleshooting guides](guides.md) · [admin guides and PowerShell scripts](admin-guides.md)
+## What's in this portfolio
+
+| Section | What it is |
+| --- | --- |
+| [4 real fixes](real-fixes.md) | Real problems on my own PCs and home network |
+| [8 admin projects](admin-projects.md) | Active Directory, PowerShell, Group Policy, Microsoft 365 and Intune |
+| [19 practice tickets](tickets.md) | Common support requests, worked through in my lab |
+| [How I'd handle it](support-scenarios.md) | My approach to seven support scenarios |
+| [Troubleshooting guides](guides.md) and [admin guides](admin-guides.md) | Short steps for common jobs, with scripts |
+| [7 lab modules](labs/README.md) | Reference designs, diagrams and scripts by topic |
+
+## Lab modules
+
+Each module page keeps my documented experience apart from a reference design that explains the topic.
+
+| No. | Module | Tools in the reference design |
+| --- | --- | --- |
+| 1 | [Service desk](labs/1-service-desk.md) | Jira Service Management |
+| 2 | [Firewall and networks](labs/2-firewall-and-networks.md) | OPNsense, DHCP, DNS, PowerShell |
+| 3 | [Linux and alerts](labs/3-linux-and-alerts.md) | Ubuntu, Docker, nginx, Uptime Kuma, Bash |
+| 4 | [Microsoft 365 and Intune](labs/4-microsoft-365-and-intune.md) | Entra ID, Intune, Conditional Access, Exchange Online |
+| 5 | [Joiners and leavers](labs/5-joiners-and-leavers.md) | PowerShell, Active Directory, Microsoft Graph |
+| 6 | [AI ticket sorter](labs/6-ai-ticket-sorter.md) | Python, Jira API, a local AI model |
+| 7 | [Multi-incident day](labs/7-multi-incident-day.md) | Priorities, security response, practice faults |
+
+All seven are marked previously completed (self-reported). Some original evidence is unavailable, and [the module index](labs/README.md) shows what is documented for each one.
 
 ## The lab
 

@@ -1,0 +1,7 @@
+[Unit]
+Description=Back up the lab server
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/lab/scripts/backup.sh

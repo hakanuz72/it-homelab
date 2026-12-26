@@ -1,0 +1,22 @@
+# Two small services on lnx01.
+# "restart: unless-stopped" brings them back after a reboot, but not after
+# you stop them on purpose.
+services:
+  intranet:
+    image: nginx:stable
+    container_name: intranet
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx:/etc/nginx/conf.d:ro
+      - ./site:/usr/share/nginx/html:ro
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./data/kuma:/app/data

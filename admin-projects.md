@@ -186,45 +186,47 @@ gpupdate /force
 
 ## A7: manage Microsoft 365 users and mailboxes
 
-**Request:** manage user accounts, licences and shared mailboxes.
+**Setup:** a Microsoft 365 trial tenant for my home lab.
 
-**What I did in the Microsoft 365 admin centre**
+**Request:** manage users and licences, and set up a shared IT support inbox that several people can use without sharing a password.
 
-1. Managed accounts through **Users > Active users**.
-2. Assigned product licences to users.
-3. Configured shared mailboxes.
+**What I did**
 
-**Settings**
+1. Managed user accounts and assigned licences in the Microsoft 365 admin centre.
+2. Created a shared mailbox to act as an IT support inbox.
+3. Gave the user two permissions in the Exchange admin centre.
 
-| Task | Where |
+| Permission | What it allows |
 | --- | --- |
-| Accounts | Users > Active users |
-| Licences | Users > Active users > select the user > Licences and apps |
-| Shared mailboxes | Teams & groups > Shared mailboxes |
+| Full Access | Open and manage the mailbox |
+| Send As | Send email from the shared address |
 
-**Pass criteria**
+**How I checked it worked:** I opened Outlook as the assigned user, opened the shared mailbox, then sent and received test emails.
 
-- The user appears under Active users with the right licence.
-- Shared mailbox members can open it in Outlook.
+**If it fails:** check that both permissions are there. Someone with only Full Access can read the mailbox but can't send from its address.
 
-**If it fails:** check the licence first. A new licence or mailbox can also take a while to appear.
+> **Closing note:** Accounts managed and licences assigned. Shared mailbox created, access given, and sending and receiving tested in Outlook.
 
-> **Closing note:** Accounts managed, licences assigned and shared mailboxes configured in the admin centre.
+*Written up afterwards from memory. The original screenshots are unavailable.*
 
 ## A8: enrol a Windows device in Intune
+
+**Setup:** a Windows 11 virtual machine, not my main PC.
 
 **Request:** bring a Windows device under central management.
 
 **What I did**
 
-1. Enrolled a Windows device in Microsoft Intune.
-2. Checked its enrolment and management status under **Devices** in the Intune admin centre.
+1. On the virtual machine, opened **Settings > Accounts > Access work or school** and connected my Microsoft 365 work account.
+2. In the Intune admin centre, opened **Devices > Windows** and found the device.
 
-**Pass criteria**
+**How I checked it worked**
 
-- The device appears under **Devices > All devices**.
-- It shows as managed by Intune.
+- In Intune: the device name, operating system, compliance status and last check-in time.
+- In Windows: the work account showed as connected.
 
-**If it fails:** check the user has an Intune licence, and that the device runs Windows Pro, Enterprise or Education if it is joining Entra ID.
+**What I learned:** Intune decides whether a device is compliant. That alone doesn't block anyone. A Conditional Access policy in Entra ID decides whether a non-compliant device can open email.
 
-> **Closing note:** Device enrolled. Enrolment and management status confirmed in the Intune admin centre.
+> **Closing note:** Device enrolled. Management and check-in confirmed in Intune, and the work account confirmed in Windows.
+
+*Written up afterwards from memory. The original screenshots are unavailable.*
